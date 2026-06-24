@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>5 Meses ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+background:
+radial-gradient(circle at top,#35114e,#180c2d,#090814);
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+#particles{
+position:fixed;
+inset:0;
+pointer-events:none;
+}
+
+.particle{
+position:absolute;
+background:white;
+border-radius:50%;
+opacity:.4;
+animation:twinkle linear infinite;
+}
+
+@keyframes twinkle{
+0%{transform:translateY(0px);opacity:.1;}
+50%{opacity:.8;}
+100%{transform:translateY(-40px);opacity:.1;}
+}
+
+.container{
+text-align:center;
+z-index:20;
+max-width:850px;
+padding:20px;
+opacity:0;
+animation:showContent 2s ease forwards;
+animation-delay:4s;
+}
+
+@keyframes showContent{
+to{
+opacity:1;
+}
+}
+
+h1{
+font-size:5rem;
+font-weight:800;
+text-shadow:
+0 0 15px #ff9de7,
+0 0 30px #ff9de7,
+0 0 60px #ff6fd6;
+margin-bottom:20px;
+}
+
+.message{
+font-size:1.5rem;
+line-height:1.8;
+color:#ffe6fa;
+}
+
+.counter{
+margin-top:40px;
+font-size:1.2rem;
+color:#ffd7f7;
+}
+
+#timer{
+margin-top:15px;
+font-size:2rem;
+font-weight:bold;
+}
+
+.bottomPhrase{
+margin-top:40px;
+font-size:1.1rem;
+opacity:.8;
+font-style:italic;
+}
+
+.flower{
+position:absolute;
+font-size:230px;
+z-index:5;
+filter:drop-shadow(0 0 20px rgba(255,255,255,.3));
+animation:grow 3s ease forwards;
+}
+
+.leftFlower{
+left:-40px;
+bottom:-80px;
+}
+
+.rightFlower{
+right:-40px;
+bottom:-80px;
+}
+
+@keyframes grow{
+from{
+transform:scale(0) rotate(-20deg);
+opacity:0;
+}
+to{
+transform:scale(1) rotate(0deg);
+opacity:1;
+}
+}
+
+.petal{
+position:absolute;
+pointer-events:none;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px) rotate(0deg);
+opacity:0;
+}
+10%{
+opacity:1;
+}
+100%{
+transform:translateY(120vh) rotate(720deg);
+opacity:0;
+}
+}
+
+#heartCanvas{
+position:absolute;
+width:400px;
+height:400px;
+z-index:15;
+}
+
+#secretHeart{
+position:absolute;
+width:120px;
+height:120px;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
+z-index:30;
+cursor:pointer;
+opacity:0;
+animation:appearHeart 1s forwards;
+animation-delay:3s;
+}
+
+@keyframes appearHeart{
+to{
+opacity:1;
+}
+}
+
+#tooltip{
+position:absolute;
+left:50%;
+top:42%;
+transform:translateX(-50%);
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(10px);
+padding:10px 18px;
+border-radius:20px;
+opacity:0;
+transition:.4s;
+z-index:40;
+}
+
+#popup{
+position:fixed;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%) scale(0);
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+padding:30px;
+border-radius:25px;
+font-size:1.4rem;
+z-index:50;
+transition:.5s;
+border:1px solid rgba(255,255,255,.2);
+}
+
+.showPopup{
+transform:translate(-50%,-50%) scale(1) !important;
+}
+
+</style>
+</head>
+<body>
+
+<div id="particles"></div>
+
+<canvas id="heartCanvas"></canvas>
+
+<div id="tooltip">
+Te elegiría una y mil veces ❤️
+</div>
+
+<div id="popup">
+Gracias por estos 5 meses ❤️
+</div>
+
+<div id="secretHeart"></div>
+
+<div class="flower leftFlower">
+🤍
+</div>
+
+<div class="flower rightFlower">
+🌺
+</div>
+
+<div class="container">
+
+<h1>Felices 5 meses ❤️</h1>
+
+<div class="message">
+Cinco meses parecen poco para el mundo,
+pero para mí han sido suficientes para saber
+que eres una de las mejores cosas que me han pasado.
+</div>
+
+<div class="counter">
+Llevamos compartiendo momentos desde hace
+
+<div id="timer"></div>
+</div>
+
+<div class="bottomPhrase">
+Y todavía me sigues enamorando como el primer día.
+</div>
+
+</div>
+
+<script>
+
+const canvas=document.getElementById("heartCanvas");
+const ctx=canvas.getContext("2d");
+
+canvas.width=400;
+canvas.height=400;
+
+let t=0;
+
+function drawHeart(){
+
+ctx.clearRect(0,0,400,400);
+
+ctx.save();
+ctx.translate(200,180);
+
+ctx.beginPath();
+
+for(let i=0;i<t;i+=0.02){
+
+let x=16*Math.pow(Math.sin(i),3);
+let y=-(13*Math.cos(i)-5*Math.cos(2*i)-2*Math.cos(3*i)-Math.cos(4*i));
+
+ctx.lineTo(x*10,y*10);
+
+}
+
+ctx.strokeStyle="#ff77dd";
+ctx.lineWidth=4;
+ctx.shadowBlur=25;
+ctx.shadowColor="#ff77dd";
+ctx.stroke();
+
+ctx.restore();
+
+if(t<Math.PI*2){
+t+=0.05;
+requestAnimationFrame(drawHeart);
+}
+}
+
+drawHeart();
+
+for(let i=0;i<80;i++){
+
+let p=document.createElement("div");
+p.className="particle";
+
+let size=Math.random()*4+1;
+
+p.style.width=size+"px";
+p.style.height=size+"px";
+p.style.left=Math.random()*100+"vw";
+p.style.top=Math.random()*100+"vh";
+p.style.animationDuration=(5+Math.random()*10)+"s";
+
+document.getElementById("particles").appendChild(p);
+
+}
+
+function createPetal(){
+
+const petal=document.createElement("div");
+
+petal.className="petal";
+
+petal.innerHTML=Math.random()>0.5?"🌸":"🌺";
+
+petal.style.left=Math.random()*100+"vw";
+
+petal.style.fontSize=(20+Math.random()*25)+"px";
+
+petal.style.animationDuration=(8+Math.random()*8)+"s";
+
+document.body.appendChild(petal);
+
+setTimeout(()=>{
+petal.remove();
+},16000);
+
+}
+
+setInterval(createPetal,300);
+
+const startDate=new Date("2026-01-13T00:00:00");
+
+function updateTimer(){
+
+const now=new Date();
+
+const diff=now-startDate;
+
+const days=Math.floor(diff/(1000*60*60*24));
+
+const hours=Math.floor(diff/(1000*60*60))%24;
+
+const minutes=Math.floor(diff/(1000*60))%60;
+
+const months=Math.floor(days/30);
+
+const remainDays=days%30;
+
+document.getElementById("timer").innerHTML=
+`${months} meses<br>
+${remainDays} días<br>
+${hours} horas<br>
+${minutes} minutos`;
+
+}
+
+updateTimer();
+setInterval(updateTimer,1000);
+
+const heart=document.getElementById("secretHeart");
+const tooltip=document.getElementById("tooltip");
+
+heart.addEventListener("mouseenter",()=>{
+
+tooltip.style.opacity=1;
+
+});
+
+heart.addEventListener("mouseleave",()=>{
+
+tooltip.style.opacity=0;
+
+});
+
+heart.addEventListener("click",()=>{
+
+document.getElementById("popup")
+.classList.add("showPopup");
+
+setTimeout(()=>{
+document.getElementById("popup")
+.classList.remove("showPopup");
+},4000);
+
+});
+
+</script>
+
+</body>
+</html>
